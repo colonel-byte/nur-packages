@@ -7,7 +7,10 @@
   ],
 
   semanticCommits: "enabled",
-  automerge: false,
+  automerge: true,
+  // This repository has no PR checks, and Renovate waits forever for a green one without this.
+  // Remove it when a CI workflow exists, so a failing build blocks the merge.
+  ignoreTests: true,
 
   // Recommended when the token is a GitHub App installation token, as it is here.
   platformCommit: "enabled",
