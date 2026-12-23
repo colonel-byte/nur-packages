@@ -1,0 +1,34 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    // Keeps the workflow's `uses:` lines pinned to a commit SHA with the tag in a comment.
+    "helpers:pinGitHubActionDigests",
+  ],
+
+  semanticCommits: "enabled",
+  automerge: false,
+
+  // Recommended when the token is a GitHub App installation token, as it is here.
+  platformCommit: "enabled",
+
+  // Beta and off by default. Updates the inputs in flake.lock; pkgs/ is not Renovate's -
+  // each pkgs/<name>/package.nix is rewritten by that project's release pipeline.
+  nix: {
+    enabled: true,
+  },
+
+  // The github-actions manager is on by default; this states it. No groupName on purpose:
+  // each action gets its own pull request, so one bump is reviewed and reverted on its own.
+  packageRules: [
+    {
+      matchManagers: ["github-actions"],
+      addLabels: [
+        "renovate/action",
+      ],
+      matchPackageNames: [
+        "*",
+      ],
+    },
+  ],
+}
