@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "117dq2gh7ly63hcw727rwi8mzlrpqmijksmhk3s8z2i6vsl0aafy";
-    aarch64-linux = "0c8ki6rjnjxfnmh135d6vw69sygdq9rf066yrnbvc683v6ghr132";
-    x86_64-darwin = "1vkb9d0i4mz0b1mpsg9nhq9xfk93gg253jccyx605djrp468b061";
-    aarch64-darwin = "1nsxglifclj2ri7i5qz0xk3b4yx4zg09mqv76knc3h1wzjb664hr";
+    x86_64-linux = "0aqvm13m9a9137s9pzv0pcn34l3h6lmjw3f856kx3ws4qn0b5r3k";
+    aarch64-linux = "1aznz500zppm8p649ps1lkvq2v9k67d0c5hmy9zffnc6p9znb3mv";
+    x86_64-darwin = "08ndvd1hzh8aw52988d3cira3a2x7qqliwjnq8a95v8ivw93x51s";
+    aarch64-darwin = "1smx83i8lam4aivbmn2zzhmq64r31mawzbs51cw011p3yaffpd3b";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.3/cargoship_Linux_x86_64.tar.gz";
-    aarch64-linux = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.3/cargoship_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.3/cargoship_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.3/cargoship_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.4/cargoship_Linux_x86_64.tar.gz";
+    aarch64-linux = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.4/cargoship_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.4/cargoship_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/colonel-byte/cargoship/releases/download/v0.49.4/cargoship_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "cargoship";
-  version = "0.49.3";
+  version = "0.49.4";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
