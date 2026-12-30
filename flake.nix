@@ -31,10 +31,7 @@
         };
       in
       {
-        packages = nixpkgs.lib.filesystem.packagesFromDirectoryRecursive {
-          inherit (pkgs) callPackage;
-          directory = ./pkgs;
-        };
+        packages = import ./default.nix { inherit pkgs; };
       }
     );
 }
